@@ -1,0 +1,267 @@
+/* The side panel. The colors, the font, and the buttons are the ones of
+   pagerank-api.oppalerts.com (src/pagerank-api.oppalerts.com/www/index.html),
+   which uses the look of the OppAlerts documentation.
+   Theme: light by default, dark when the system is dark. A saved choice of
+   the theme button (data-theme on <html>, from theme.js) wins over both.
+
+   Surfaces, from the bottom up (the surface ramp of the web app,
+   src/oppalerts.com/app/README.design.md): --page under the cards, --panel
+   for a card, --inner for a list or a table inside a card. In dark mode
+   each layer is LIGHTER than the one under it, never darker (Ben,
+   2026-11-28).
+
+   Text size: --fs (10 to 24, default 14) sets the root font size. Every
+   font size below is a --t-* token in rem, so it follows --fs. theme.js
+   sets a saved size before the first paint. */
+@font-face{font-family:'Inter';src:url(fonts/inter-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Manrope Bold';src:url(fonts/manrope-latin.woff2) format('woff2');font-weight:400 800;font-display:swap}
+
+/* Light */
+:root{color-scheme:light;--fs:14;
+	--page:#ffffff;--panel:#f6f8fa;--inner:#ffffff;--hover:#e9eded;
+	--line:#d0d7de;--line-strong:#afb8c1;
+	--ink:#1f2328;--ink-2:#59636e;--ink-3:#8c959f;
+	--accent:#2f6f68;--accent-ink:#1d4842;--on-accent:#ffffff;
+	--host:#8a5417;
+	--err:#cf222e;
+	--f-ui:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+	--f-mono:ui-monospace,Menlo,Consolas,monospace;
+	--f-serif:Charter,'Iowan Old Style','Palatino Linotype',Georgia,serif;
+	--t-xs:calc(11rem/14);--t-s:calc(12rem/14);--t-m:calc(13rem/14);--t-b:1rem;
+	--t-l:calc(18rem/14);--t-num:calc(30rem/14)}
+
+/* Dark: the system setting, when the theme button did not choose light */
+@media (prefers-color-scheme:dark){
+	:root:not([data-theme="light"]){color-scheme:dark;
+		--page:#080b0d;--panel:#10171a;--inner:#171f23;--hover:#1f292e;
+		--line:#232d33;--line-strong:#3a464d;
+		--ink:#e8eceb;--ink-2:#9aa5a3;--ink-3:#76817f;
+		--accent:#5cc2b3;--accent-ink:#7fdcc8;--on-accent:#05201c;
+		--host:#e0a35c;
+		--err:#ff7b72}
+}
+/* Dark: the choice of the theme button (the same values) */
+:root[data-theme="dark"]{color-scheme:dark;
+	--page:#080b0d;--panel:#10171a;--inner:#171f23;--hover:#1f292e;
+	--line:#232d33;--line-strong:#3a464d;
+	--ink:#e8eceb;--ink-2:#9aa5a3;--ink-3:#76817f;
+	--accent:#5cc2b3;--accent-ink:#7fdcc8;--on-accent:#05201c;
+	--host:#e0a35c;
+	--err:#ff7b72}
+
+/* Base */
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:calc(var(--fs) * 1px)}
+body{margin:0;padding:12px;background:var(--page);color:var(--ink);font:var(--t-b)/1.5 var(--f-ui);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:.16em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h2{font-size:var(--t-b);font-weight:600;margin:0 0 10px}
+h3{font-size:var(--t-s);font-weight:600;margin:12px 0 4px;color:var(--ink-2)}
+p{margin:0 0 8px}
+code{font-family:var(--f-mono);font-size:.88em;background:var(--inner);border:1px solid var(--line);border-radius:3px;padding:.05em .3em}
+button,input{font:inherit}
+.small{font-size:var(--t-s);color:var(--ink-3)}
+.foot{text-align:center;margin:1.5em 0 .75em}
+.dim{color:var(--ink-3);margin:0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+[hidden]{display:none !important}
+
+/* Top bar: the name on the left; sign-in, text size, and theme on the right */
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+/* The name and its subtitle, as on oppalerts.com (www/css/site.css .brand).
+   The subtitle never wraps: panel.js hides it when the top bar is too
+   narrow for it (Ben, 2026-11-28). */
+.brand{display:grid;gap:1px;flex:none;color:var(--ink)}
+.brand b{font-size:var(--t-l);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.brand span{font:500 var(--t-xs)/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand:hover b{color:var(--accent)}
+.top-right{display:flex;align-items:center;gap:6px;flex:none}
+.site{margin:12px 0 10px;font-size:var(--t-m);font-weight:600;color:var(--ink-2);word-break:break-all}
+.msg{font-size:var(--t-m)}
+.msg.err,.note.err{color:var(--err)}
+
+/* Buttons. Sizes in em, so they follow the text size. */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.4em;padding:.3em 1em;border-radius:4px;cursor:pointer;font-size:var(--t-m);font-weight:600;line-height:1.2;background:var(--accent);border:1px solid var(--accent);color:var(--on-accent);white-space:nowrap}
+.btn:hover{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--on-accent);text-decoration:none}
+.btn.second{background:transparent;color:var(--accent);border-color:var(--line-strong)}
+.btn.second:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+.btn.small{min-height:2.2em;padding:.2em .8em;font-size:var(--t-s)}
+.btn:disabled{opacity:.5;cursor:default}
+.icon-btn{color:var(--ink-2);background:none;border:1px solid var(--line);border-radius:4px;width:2.2em;height:2.2em;font-size:var(--t-s);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.icon-btn:hover,.icon-btn[aria-expanded="true"]{color:var(--ink);border-color:var(--line-strong);background:var(--hover)}
+.icon-btn svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* Light shows the moon (click for dark). Dark shows the sun (click for light). */
+.theme .ic-sun{display:none}
+@media (prefers-color-scheme:dark){
+	:root:not([data-theme="light"]) .theme .ic-sun{display:block}
+	:root:not([data-theme="light"]) .theme .ic-moon{display:none}
+}
+:root[data-theme="dark"] .theme .ic-sun{display:block}
+:root[data-theme="dark"] .theme .ic-moon{display:none}
+
+/* The text size menu: 10 to 24 in steps of 1. Fixed pixel sizes, so the
+   menu does not move while the reader picks a size. */
+.fs-wrap{position:relative;display:inline-flex}
+.fs-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:10;width:max-content;padding:10px;background:var(--inner);border:1px solid var(--line-strong);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.28);font:12px/1.4 var(--f-ui)}
+.fs-menu p{margin:0 0 8px;font-weight:600;color:var(--ink-2)}
+.fs-grid{display:grid;grid-template-columns:repeat(5,34px);gap:4px}
+.fs-grid button{height:28px;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);font:12px var(--f-ui);cursor:pointer;font-variant-numeric:tabular-nums}
+.fs-grid button:hover{border-color:var(--accent)}
+.fs-grid button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.fs-menu .fs-note{margin:8px 0 0;font-weight:400;color:var(--ink-3)}
+
+/* Cards */
+.card{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:14px;margin:0 0 12px}
+.card.hot{background:color-mix(in srgb,var(--accent) 7%,var(--panel));border-color:var(--accent);box-shadow:inset 0 2px 0 var(--accent)}
+.card.hot h2{font-family:var(--f-serif);font-weight:500;font-size:var(--t-l);line-height:1.2;margin:0 0 4px}
+.card.hot p{font-size:var(--t-m);color:var(--ink-2);margin:0 0 12px}
+/* A card title with a switch at the right. The switch stays on the title
+   line, at the right edge, at every text size. */
+.row.head{justify-content:space-between;flex-wrap:nowrap;margin:0 0 8px}
+.row.head h2{margin:0;min-width:0}
+.row.head .toggle{white-space:nowrap;flex:none}
+
+/* "*No credit card required" right of the account card title (Ben,
+   2026-11-29): smaller than the title, the same color. */
+.card.hot h2 .no-card{font:400 var(--t-xs)/1.2 var(--f-ui);color:inherit;margin-left:.4em;white-space:nowrap}
+
+/* The limits table of the account card: no account and free account. */
+table.limits{margin:0 0 14px;font-size:var(--t-s)}
+table.limits th{position:static;font-weight:600;color:var(--ink-2)}
+table.limits td:not(:first-child),table.limits th{text-align:right;white-space:nowrap}
+table.limits td:last-child{font-weight:600;color:var(--accent-ink)}
+
+/* The sign-up button: the bold font and the arrow of the home page
+   (src/oppalerts.com/www/home.php, .h3-hero .cta .btn). */
+.go-box{text-align:center}
+.card.hot .go-box p{margin:6px 0 0;font-size:var(--t-s);color:var(--ink-3)}
+.btn.go{gap:.55em;min-height:2.6em;padding:.3em 1.3em;font:700 var(--t-b)/1 'Manrope Bold',var(--f-ui)}
+.btn.go::after{content:"\2192";font-weight:700;-webkit-text-stroke:.8px currentColor}
+
+/* The "Highlight links" switch: a checkbox drawn as a switch */
+.toggle{display:inline-flex;align-items:center;gap:.45em;cursor:pointer;font-size:var(--t-m);color:var(--ink-2)}
+input.switch{appearance:none;-webkit-appearance:none;margin:0;font-size:var(--t-m);width:2.4em;height:1.4em;border-radius:.7em;background:var(--line-strong);position:relative;cursor:pointer;transition:background .15s;flex:none}
+input.switch::before{content:"";position:absolute;top:2px;left:2px;width:calc(1.4em - 4px);height:calc(1.4em - 4px);border-radius:50%;background:#fff;transition:transform .15s}
+input.switch:checked{background:var(--accent)}
+input.switch:checked::before{transform:translateX(1em)}
+
+/* PageRank */
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.scores > div{background:var(--inner);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+.scores .label{display:block;font-size:var(--t-s);color:var(--ink-2)}
+.scores .num{display:block;font-size:var(--t-num);font-weight:600;line-height:1.15;font-variant-numeric:tabular-nums}
+.note{font-size:var(--t-m);color:var(--ink-2)}
+.note:empty{display:none}
+
+/* History chart (chart.js) */
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:var(--t-s);color:var(--ink-2);margin:0 0 4px}
+.legend .key{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.k-domain{background:var(--accent)}
+.k-host{background:var(--host)}
+#hist-chart{width:100%}
+.chart{display:block;touch-action:none;user-select:none}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart text{fill:var(--ink-3);font-family:var(--f-ui);font-size:calc(10rem/14)}
+.chart .ylabel{text-anchor:end}
+.chart .xlabel{text-anchor:middle}
+.chart .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.chart .line.domain{stroke:var(--accent)}
+.chart .line.host{stroke:var(--host)}
+.chart .pt.domain,.chart .dot.domain{fill:var(--accent)}
+.chart .pt.host,.chart .dot.host{fill:var(--host)}
+.chart .dot{stroke:var(--panel);stroke-width:1.5}
+.chart .cursor{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:2 2}
+.readout{font-size:var(--t-s);color:var(--ink-2);font-variant-numeric:tabular-nums;margin:2px 0 8px}
+.row.export{margin:0 0 8px;font-size:var(--t-s)}
+details.numbers{margin:0 0 8px;font-size:var(--t-s)}
+details.numbers>summary{cursor:pointer;color:var(--accent)}
+#hist-table{max-height:240px;overflow-y:auto;margin-top:6px;border:1px solid var(--line);border-radius:4px}
+
+/* Tables */
+table{border-collapse:collapse;width:100%;background:var(--inner);font-size:var(--t-s);font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left}
+th{position:sticky;top:0;background:var(--inner);font-weight:600;color:var(--ink-2)}
+tr:last-child td{border-bottom:0}
+table.links{width:auto;min-width:60%;background:none;margin:0 0 10px;font-size:var(--t-m)}
+table.links td{border:0;padding:2px 16px 2px 0}
+table.links td:last-child{text-align:right}
+.sw{display:inline-block;width:10px;height:10px;margin-right:6px;border:2px solid}
+.sw.followed{border-color:#16a34a}.sw.nofollow{border-color:#dc2626}
+.sw.sponsored{border-color:#ea580c}.sw.ugc{border-color:#9333ea}
+
+/* Site info (siteinfo.js): stats, then sections that open on a click. Each
+   list is one light box of rows: the value on the left, the page count on
+   the right. No column headings. */
+.si-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 10px}
+.si-stat{background:var(--inner);border:1px solid var(--line);border-radius:4px;padding:6px 10px}
+.si-stat .l{display:block;font-size:var(--t-xs);color:var(--ink-3)}
+.si-stat .v{display:block;font-size:var(--t-l);font-weight:600;font-variant-numeric:tabular-nums}
+details.si-sec{border-top:1px solid var(--line)}
+details.si-sec>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 2px;cursor:pointer;font-size:var(--t-m);font-weight:600;color:var(--ink)}
+details.si-sec>summary::-webkit-details-marker{display:none}
+details.si-sec>summary::before{content:"";flex:none;width:.45em;height:.45em;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:rotate(-45deg);transition:transform .15s}
+details.si-sec[open]>summary::before{transform:rotate(45deg)}
+details.si-sec>summary:hover{color:var(--accent)}
+details.si-sec>summary .si-count{margin-left:auto;font-weight:400;font-size:var(--t-xs);color:var(--ink-3)}
+.si-body{padding:0 0 6px}
+.si-block{margin:0 0 14px}
+.si-block.sub{margin:0 0 8px}
+.si-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 4px}
+.si-title{font-size:var(--t-s);font-weight:600;color:var(--ink-2)}
+.si-key{font:500 var(--t-xs) var(--f-mono);color:var(--ink-3)}
+.si-unit{font-size:var(--t-xs);color:var(--ink-3)}
+.si-list{list-style:none;margin:0;padding:0;background:var(--inner);border:1px solid var(--line);border-radius:4px}
+.si-list li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:5px 10px;font-size:var(--t-s);border-top:1px solid var(--line)}
+.si-list li:first-child{border-top:0}
+.si-v{min-width:0;overflow-wrap:anywhere}
+.si-n{color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.si-foot{display:flex;align-items:center;gap:10px;margin:4px 0 0;font-size:var(--t-xs);color:var(--ink-3)}
+.si-more{font:600 var(--t-xs) var(--f-ui);color:var(--accent);background:none;border:0;padding:0;cursor:pointer}
+.si-more:hover{text-decoration:underline}
+.si-full{margin:10px 0 0}
+
+/* The review card (review.js; Ben, 2026-11-28): it rises up from the
+   bottom of the side panel, in the OPPOSITE theme, so the user sees it.
+   Light mode: the card uses the dark colors. Dark mode: the light colors.
+   Hidden below the panel until review.js adds the class "up". */
+.review{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;padding:14px;border-radius:8px;
+	--panel:#10171a;--inner:#171f23;--line:#3a464d;--line-strong:#5b6870;
+	--ink:#e8eceb;--ink-2:#9aa5a3;--ink-3:#76817f;
+	--accent:#5cc2b3;--accent-ink:#7fdcc8;--on-accent:#05201c;
+	background:var(--panel);color:var(--ink);border:1px solid var(--accent);box-shadow:0 -6px 28px rgba(0,0,0,.35);
+	transform:translateY(calc(100% + 24px));visibility:hidden;transition:transform .35s ease,visibility 0s .35s}
+.review.up{transform:none;visibility:visible;transition:transform .35s ease}
+@media (prefers-color-scheme:dark){
+	:root:not([data-theme="light"]) .review{
+		--panel:#ffffff;--inner:#f6f8fa;--line:#d0d7de;--line-strong:#afb8c1;
+		--ink:#1f2328;--ink-2:#59636e;--ink-3:#8c959f;
+		--accent:#2f6f68;--accent-ink:#1d4842;--on-accent:#ffffff}
+}
+:root[data-theme="dark"] .review{
+	--panel:#ffffff;--inner:#f6f8fa;--line:#d0d7de;--line-strong:#afb8c1;
+	--ink:#1f2328;--ink-2:#59636e;--ink-3:#8c959f;
+	--accent:#2f6f68;--accent-ink:#1d4842;--on-accent:#ffffff}
+@media (prefers-reduced-motion:reduce){.review,.review.up{transition:none}}
+.review h2{margin:0 0 6px}
+.review p{font-size:var(--t-m);color:var(--ink-2);margin:0 0 12px}
+.review-stop{margin-top:8px}
+.link-btn{font:inherit;font-size:var(--t-s);color:var(--ink-3);background:none;border:0;padding:0 4px;cursor:pointer}
+.link-btn:hover{color:var(--ink);text-decoration:underline}
+
+/* Page facts: one box under the "On this page" title, at most about the
+   height of the PageRank history card, with its own scroll bar, so a long
+   page does not push site info down (Ben, 2026-11-28). In rem, so the
+   height follows the text size. */
+#facts{max-height:20rem;overflow-y:auto;overscroll-behavior:contain;background:var(--inner);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+#facts h3:first-child{margin-top:0}
+table.social{background:none;margin:0 0 6px;font-size:var(--t-m)}
+table.social td{padding:3px 10px 3px 0}
+table.social td:first-child{width:1%;white-space:nowrap;color:var(--ink-3)}
+table.social td:last-child{overflow-wrap:anywhere}
+dl{margin:0 0 6px;display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;font-size:var(--t-m)}
+dt{color:var(--ink-3)}
+dd{margin:0;word-break:break-word}
+ul.vals{margin:0 0 6px;padding-left:16px;font-size:var(--t-m)}
+ul.vals li{word-break:break-all}

@@ -1,0 +1,5 @@
+/* Outlines do not change the page layout. */
+html[data-oa-hl="1"] a[data-oa-rel="followed"]  { outline: 2px solid #16a34a !important; outline-offset: 1px !important; }
+html[data-oa-hl="1"] a[data-oa-rel="nofollow"]  { outline: 2px solid #dc2626 !important; outline-offset: 1px !important; }
+html[data-oa-hl="1"] a[data-oa-rel="sponsored"] { outline: 2px solid #ea580c !important; outline-offset: 1px !important; }
+html[data-oa-hl="1"] a[data-oa-rel="ugc"]       { outline: 2px solid #9333ea !important; outline-offset: 1px !important; }
